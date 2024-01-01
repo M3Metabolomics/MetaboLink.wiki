@@ -45,12 +45,31 @@ Comma-separated values (CSV) file with samples in rows and attributes in columns
 * **Paired:** paired samples should have the same value in this column (e.g., samples X1 and X3 are paired, so they both have "1")
 
 > Important:
-* Your sequence file does not need to have all the columns above, but it should not have more.
+* Your sequence file does not need to include all the columns above, but it should not have more.
 * When manually updating the metafile in the app, the user must press the 'Update' button to save the changed values.
-* It is only possible to change the labels in the metafile by changing it **within** the shiny application.
-* From the sequence panel, it is possible to rename samples, delete unwanted columns, edit group names, and export the meta file.
+* From the sequence panel, delete unwanted columns, edit group names, and export the meta file.
+* It is only possible to change the labels in the metafile by naming the data columns accordingly, i.e.:
+  * Metabolites column should include "name";
+  * Mass column should include "mass", "m/z" or "m.z", and be numeric;
+  * Retention time should include "rt", "time" or "retention", and be numeric;
+  * QCs and Blanks should include, respectively, "qc" and "black", and be numeric;
+  * Samples are all the numeric columns not containing any of the above and can be named according to user preference;
+  * Adduct column should include "adduct_pos", "adduct_neg", or "adduct". If the user opts for the later naming, the values in the column should be in the format "[X]+" or "[X]-" to be labeled accordingly. If these have a different format, e.g. "[X]2+", please name the column "adduct_pos" or "adduct_neg".
 
-## 2. Data Pre-processing
+Adducts:
+| Adduct       | Weight     | Charge | Adduct       | Weight     | Charge |
+| ----         | ----       | ----   | ----         | ----       | ----   |
+| [M+H]+       | 1.007276   | 1      | [M+H-NH3]+   | -16.019274 | 1      |
+| [M-H]-       | -1.007276  | 1      | [M+H-2H2O]+  | 37.027276  | 1      |
+| [M+Na]+      | 22.989218  | 1      | [2M-H]-      | -1.007276  | 2      |
+| [M+Cl]-      | 34.969402  | 1      | [M+NH4]+     | 18.033823  | 1      |
+| [M+H-H2O]+   | -17.002724 | 1      | [M-2H]2+     | -1.007276  | 0.5    |
+| [M+2H]2+     | 1.007276   | 0.5    | [M+K]+       | 38.96321   | 1      |
+| [M-H-H2O]-   | -19.017276 | 1      | [M+HCOOH-H]- | 46.00548   | 1      |
+| [2M+H]+      | 1.007276   | 2      |
+
+
+# 2. Data Pre-processing
 
 ### 2.1 Blank filtration
 Remove uninformative features based on the ratio of the QC samples mean expression versus the mean expression of the blank samples, removing the features which are not abundant in the QCs when compared to the blank samples, using a user-specified filtration ratio.
