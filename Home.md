@@ -106,11 +106,9 @@ Positive and negative ion modes merge to ensure the best coverage of detected me
 
 
 ## 3. Statistical Analysis
-JLspec uses the sequence file to detect the different groups/conditions and time points and allows the user to select which they would like to compare.
+The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
 
-The app allows for unpaired, paired and time series tests using the Limma package.
-
-### 3.1 Unpaired
+The user has the option to run the test locally or by exporting the dataset to PolySTest. The local test uses the _limma_ package for all tests.
 
 
 ## 4. Output
@@ -122,10 +120,9 @@ Download the sequence (.csv file) on the bottom left.
 Download:
 - the data file (.csv file)
 - the data file for MetaboAnalyst (.csv file)
-- the statistics results (.xlsx file)
-- the statistics results (.csv file)
+- the results of the statistical tests (.xlsx or .csv file)
 
-Export data to:
+Export data directly to:
 - PolySTest
 - VSClust
 
@@ -133,6 +130,6 @@ Export data to:
 
 Source code available here: [GitHub - anitamnd/jlspec_2_0](https://github.com/anitamnd/jlspec_2_0)
 
-**This version might still have the occasional crash, if you are experiencing trouble please reach out: [Send Email](mailto:anitamnd@outlook.com)**
+**This version might still have the occasional crash, if you are experiencing trouble please reach out: [Send Email](mailto:anamendesml@outlook.com)**
 
 *Molecular Metabolism and Metabolomics | University of Southern Denmark*
