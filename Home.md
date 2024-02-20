@@ -1,9 +1,9 @@
-# JLspec
+# MetaboLink
 ---
 
-JLspec is a web-based application created with shiny R and it is available at http://computproteomics.bmb.sdu.dk/Metabolomics/.
+MetaboLink is a web-based application created with shiny R and it is available at http://computproteomics.bmb.sdu.dk/Metabolomics/.
 
-**What you can do with JLspec:**
+**What you can do with the app:**
 - Remove features based on intensity between blank and QC samples.
 - Remove features based on missing values.
 - Normalize features based on internal standards.
@@ -128,7 +128,7 @@ Export data directly to:
 
 ---
 
-Source code available here: [GitHub - anitamnd/jlspec_2_0](https://github.com/anitamnd/jlspec_2_0)
+Source code available here: [GitHub - anitamnd/MetaboLink](https://github.com/anitamnd/MetaboLink)
 
 **This version might still have the occasional crash, if you are experiencing trouble please reach out: [Send Email](mailto:anamendesml@outlook.com)**
 
