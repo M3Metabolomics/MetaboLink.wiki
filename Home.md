@@ -17,7 +17,7 @@ MetaboLink is a web-based application created with shiny R and it is available a
 ## 1. Input
 
 ### 1.1 Data file
-Comma-separated values (CSV) file with samples in columns and features in rows. If samples are in rows, select file format "Samples in rows".
+Comma-separated values (CSV) file with samples in columns and features in rows. If samples are in rows, select file format "Samples in rows" and the dataset will be transposed in the app.
 
 > If you get an error "Invalid multibyte string at ..." after uploading, your file might have invalid characters. We recommend you only include English letters, underscore, and numbers for naming.
 
@@ -25,12 +25,12 @@ Comma-separated values (CSV) file with samples in columns and features in rows. 
 After uploading the datafile, your dashboard will update and open the sequence panel. Here you will be able to upload a CSV file which works as an ID for the main table.
 Comma-separated values (CSV) file with samples in rows and attributes in columns.
 
-| Sample | Label  | Batch | Group | Time | Paired |
-| ----   | ----   | ----  | ----  | ---- | ----   |
-| Names  | Name   |       |       |      |        |
-| m.z    | Mass   |       |       |      |        |
-| QC09   | QC     | 1     |       |      |        |
-| X1     | Sample | 1     | 2     | 15   |        |
+| Sample | Label  | Batch | Group | Time | Paired | Amount |
+| ----   | ----   | ----  | ----  | ---- | ----   | ----   |
+| Names  | Name   |       |       |      |        |        |
+| m.z    | Mass   |       |       |      |        |        |
+| QC09   | QC     | 1     |       |      |        |        |
+| X1     | Sample | 1     | 2     | 15   |        | 20.3   |
 
 * **Sample:** should contain the names of the samples and must be consistent with the sample names in the data file
 
@@ -38,25 +38,27 @@ Comma-separated values (CSV) file with samples in rows and attributes in columns
 
 * **Batch:** numeric column for different batches of samples
 
-* **Group:** group name/number
+* **Group:** group name/number (can include only letters and numbers)
 
-* **Time:** time point (e.g., 15min/day 1/... )
+* **Time:** time point (can include only letters and numbers)
 
-* **Paired:** paired samples should have the same value in this column (e.g., samples X1 and X3 are paired, so they both have "1")
+* **Paired:** paired samples should have the same value in this column (e.g., samples X1 and X3 are paired, so they both have '1')
+
+* **Amount:** 
 
 > Important:
 * Your sequence file does not need to include all the columns above, but it should not have more.
 * When manually updating the metafile in the app, the user must press the 'Update' button to save the changed values.
-* From the sequence panel, delete unwanted columns, edit group names, and export the meta file.
+* From the sequence panel, the user can delete unwanted columns, edit group names, and export the meta file.
 * It is only possible to change the labels in the metafile by naming the data columns accordingly, i.e.:
   * Metabolites column should include "name";
   * Mass column should include "mass", "m/z" or "m.z", and be numeric;
   * Retention time should include "rt", "time" or "retention", and be numeric;
   * QCs and Blanks should include, respectively, "qc" and "black", and be numeric;
   * Samples are all the numeric columns not containing any of the above and can be named according to user preference;
-  * Adduct column should include "adduct_pos", "adduct_neg", or "adduct". If the user opts for the later naming, the values in the column should be in the format "[X]+" or "[X]-" to be labeled accordingly. If these have a different format, e.g. "[X]2+", please name the column "adduct_pos" or "adduct_neg".
+  * Adduct column should include "adduct_pos", "adduct_neg", "adduct", or "ion(s)". If the user opts for "adduct" or "ion(s)", the values in the column should be in the format "[X]+" or "[X]-"..
 
-Adducts:
+Adducts in the app:
 | Adduct       | Weight     | Charge | Adduct       | Weight     | Charge |
 | ----         | ----       | ----   | ----         | ----       | ----   |
 | [M+H]+       | 1.007276   | 1      | [M+H-NH3]+   | -16.019274 | 1      |
@@ -75,21 +77,26 @@ Adducts:
 Remove uninformative features based on the ratio of the QC samples mean expression versus the mean expression of the blank samples, removing the features which are not abundant in the QCs when compared to the blank samples, using a user-specified filtration ratio.
 
 ### 2.2 Missing value filtration
-Removing features with more than a user-defined percentage of missing values.
+Removing features with more than a user-defined percentage (X) of missing values.
 
-* in class
-* entire data
-* QC
+* in QC: remove features with more than X% of missing values in the quality control samples.
+* in group: remove features with more than X% of missing values in at least one of the groups.
+* entire data: remove features with more than X% of missing values in all samples (including QCs).
 
 ### 2.3 Internal standards normalization
-This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation.
+This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization.
+
+If the app should prioritize normalizing to internal standards of the same lipid structures, the features must be annotated with lipid structure abbreviations at the start of the annotation and must be space-separated.
+
+#### 2.3.1 Internal standards optimization
+The IS normalization panel has an optimize button that when selected will use the base R functions _Map_ and _combn_ to find all combinations of the internal standards and apply each combination to the IS normalization function, returning the combination with the lowest mean CV of the QC samples.
 
 ### 2.4 Normalization
 Normalize the data using:
 
-* Probabilistic Quocient Normalization (PQN) using the QC samples as reference
-* Sum
-* Median
+* Probabilistic Quocient Normalization (PQN) using the QC samples as reference (requires columns labeled 'QC').
+* Sum: column sum normalization.
+* Median: column median normalization.
 
 ### 2.5 Imputation
 Impute missing values with:
@@ -102,7 +109,7 @@ Impute missing values with:
 By including quality control (QC) samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS).
 
 ### 2.7 Merge datasets
-Positive and negative ion modes merge to ensure the best coverage of detected metabolites.
+The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
 
 
 ## 3. Statistical Analysis
