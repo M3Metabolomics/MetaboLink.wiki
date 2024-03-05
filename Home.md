@@ -111,6 +111,8 @@ By including quality control (QC) samples from a pool of all the samples and cor
 ### 2.7 Merge datasets
 The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
 
+#### 2.7.1 Priorities
+The user can set priorities for the features by including "_high", "_medium", or "_low" in their names. It is possible to change these definitions and priorities by clicking in the 'Edit priorities' button in the 'Merge datasets' panel.
 
 ## 3. Statistical Analysis
 The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
