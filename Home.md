@@ -12,6 +12,9 @@ MetaboLink is a web-based application created with shiny R and it is available a
 - Merge datasets with different ion modes and remove duplicates.
 - Perform statistical analysis.
 
+**Untargeted Metabolomics Workflow**
+![Untargeted metabolomics workflow](https://github.com/anitamnd/MetaboLink/blob/main/workflow.svg)
+
 ---
 
 ## 1. Input
@@ -83,35 +86,36 @@ Removing features with more than a user-defined percentage (X) of missing values
 * in group: remove features with more than X% of missing values in at least one of the groups.
 * entire data: remove features with more than X% of missing values in all samples (including QCs).
 
-### 2.3 Internal standards normalization
-This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization.
-
-If the app should prioritize normalizing to internal standards of the same lipid structures, the features must be annotated with lipid structure abbreviations at the start of the annotation and must be space-separated.
-
-#### 2.3.1 Internal standards optimization
-The IS normalization panel has an optimize button that when selected will use the base R functions _Map_ and _combn_ to find all combinations of the internal standards and apply each combination to the IS normalization function, returning the combination with the lowest mean CV of the QC samples.
-
-### 2.4 Normalization
+### 2.3 Normalization
 Normalize the data using:
 
+* Internal standards
+* Drift correction
 * Probabilistic Quocient Normalization (PQN) using the QC samples as reference (requires columns labeled 'QC').
 * Sum: column sum normalization.
 * Median: column median normalization.
 
-### 2.5 Imputation
+### 2.3.1 Internal standards normalization
+This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization.
+
+If the app should prioritize normalizing to internal standards of the same lipid structures, the features must be annotated with lipid structure abbreviations at the start of the annotation and must be space-separated.
+
+### 2.3.2 Drift correction
+By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
+
+### 2.4 Imputation
 Impute missing values with:
 
 * KNN: impute missing values with KNN algorithm.
 * Median: impute missing values with median value from class.
 * min/X: impute missing values with class minimum divided by X (user-defined).
 
-### 2.6 Drift correction
-By including quality control (QC) samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS).
+Imputation should be used only if strictly necessary and the app offers the option to only impute QC samples for methods requiring full coverage of these (e.g., drift correction). PolySTest and VSClust do not require full coverage.
 
-### 2.7 Merge datasets
+### 2.5 Merge datasets
 The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
 
-#### 2.7.1 Priorities
+#### 2.5.1 Priorities
 The user can set priorities for the features by including "_high", "_medium", or "_low" in their names. It is possible to change these definitions and priorities by clicking in the 'Edit priorities' button in the 'Merge datasets' panel.
 
 ## 3. Statistical Analysis
