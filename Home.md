@@ -132,12 +132,12 @@ Download the sequence (.csv file) on the bottom left.
 ### 4.2 Export panel
 Download:
 - the data file (.csv file)
-- the data file for MetaboAnalyst (.csv file)
+- the data file for [MetaboAnalyst](https://www.metaboanalyst.ca/) (.csv file)
 - the results of the statistical tests (.xlsx or .csv file)
 
 Export data directly to:
-- PolySTest
-- VSClust
+- [PolySTest](https://computproteomics.bmb.sdu.dk/app_direct/PolySTest/)
+- [VSClust](https://computproteomics.bmb.sdu.dk/app_direct/VSClust/)
 
 ---
 
