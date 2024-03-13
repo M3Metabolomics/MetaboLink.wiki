@@ -145,8 +145,9 @@ Export data directly to:
 - [VSClust](https://computproteomics.bmb.sdu.dk/app_direct/VSClust/)
 
 
-## Example
+## Example workflow with MetaboLink
 
+![MetaboLink](https://github.com/anitamnd/MetaboLink/blob/main/Metabolink_order.drawio.svg)
 
 ---
 
