@@ -103,6 +103,11 @@ If the app should prioritize normalizing to internal standards of the same lipid
 ### 2.3.2 Drift correction
 By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
 
+**Important:**
+
+* _The order of samples is important here. Blank samples are removed by default, so they should NOT have information in the 'order' column of the sequence file._
+* _The order has to start at 1._
+
 ### 2.4 Imputation
 Impute missing values with:
 
@@ -138,6 +143,10 @@ Download:
 Export data directly to:
 - [PolySTest](https://computproteomics.bmb.sdu.dk/app_direct/PolySTest/)
 - [VSClust](https://computproteomics.bmb.sdu.dk/app_direct/VSClust/)
+
+
+## Example
+
 
 ---
 
