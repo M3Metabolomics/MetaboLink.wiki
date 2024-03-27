@@ -47,7 +47,7 @@ Comma-separated values (CSV) file with samples in rows and attributes in columns
 
 * **Paired:** paired samples should have the same value in this column (e.g., samples X1 and X3 are paired, so they both have '1')
 
-* **Amount:** 
+* **Amount:** total sample amount to be used in normalization
 
 > Important:
 * Your sequence file does not need to include all the columns above, but it should not have more.
