@@ -28,12 +28,13 @@ Comma-separated values (CSV) file with samples in columns and features in rows. 
 After uploading the datafile, your dashboard will update and open the sequence panel. Here you will be able to upload a CSV file which works as an ID for the main table.
 Comma-separated values (CSV) file with samples in rows and attributes in columns.
 
-| Sample | Label  | Batch | Group | Time | Paired | Amount |
-| ----   | ----   | ----  | ----  | ---- | ----   | ----   |
-| Names  | Name   |       |       |      |        |        |
-| m.z    | Mass   |       |       |      |        |        |
-| QC09   | QC     | 1     |       |      |        |        |
-| X1     | Sample | 1     | 2     | 15   |        | 20.3   |
+| Sample  | Label  | Batch | Group | Time | Paired | Amount |
+| ----    | ----   | ----  | ----  | ---- | ----   | ----   |
+| Names   | Name   |       |       |      |        |        |
+| m.z     | Mass   |       |       |      |        |        |
+| QC09    | QC     | 1     |       |      |        |        |
+| Blank01 | Blank  | 1     |       |      |        |        |
+| X1      | Sample | 1     | 2     | 15   |        | 20.3   |
 
 * **Sample:** should contain the names of the samples and must be consistent with the sample names in the data file
 
@@ -83,7 +84,7 @@ Remove uninformative features based on the ratio of the QC samples mean expressi
 Removing features with more than a user-defined percentage (X) of missing values.
 
 * in QC: remove features with more than X% of missing values in the quality control samples.
-* in group: remove features with more than X% of missing values in at least one of the groups.
+* in group: remove features with more than X% of missing values in at least one of the groups (excluding QC).
 * entire data: remove features with more than X% of missing values in all samples (including QCs).
 
 ### 2.3 Normalization
