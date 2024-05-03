@@ -85,38 +85,71 @@ Removing features with more than a user-defined percentage (X) of missing values
 
 * in QC: remove features with more than X% of missing values in the quality control samples.
 * in group: remove features with more than X% of missing values in at least one of the groups (excluding QC).
-* entire data: remove features with more than X% of missing values in all samples (including QCs).
+* entire data: remove features with more than X% of missing values in all samples (including QC).
 
 ### 2.3 Normalization
-Normalize the data using:
+Normalization is an important step that adjusts the data to reduce the effect of variables that are not of analytical interest. The user can normalize the data using:
 
 * Internal standards
 * Drift correction
-* Probabilistic Quocient Normalization (PQN) using the QC samples as reference (requires columns labeled 'QC').
+* Probabilistic Quotient Normalization (PQN) using the QC samples as reference
 * Sum: column sum normalization.
 * Median: column median normalization.
+* Sample amount
 
 ### 2.3.1 Internal standards normalization
-This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization.
+Internal standards normalization is typically used for Lipidomics datasets.
+
+This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization. 
 
 If the app should prioritize normalizing to internal standards of the same lipid structures, the features must be annotated with lipid structure abbreviations at the start of the annotation and must be space-separated.
 
+> Note that generally, one should not select all the IS for IS normalization, due to signal intensity. Check the dataset before proceeding.
+
 ### 2.3.2 Drift correction
-By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
+Drift correction is a normalization approach that addresses the systematic variability or drift in datasets. By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
 
 **Important:**
 
 * _The order of samples is important here. Blank samples are removed by default, so they should NOT have information in the 'order' column of the sequence file._
 * _The order has to start at 1._
+* _QC samples are run at regular intervals throughout the analytical sequence alongside the real samples. The distribution of QC samples should be that they can capture the temporal behavior of the instrument or the assay throughout the entire bath of analysis._
+* _Use the Feature drift panel to inspect for any obvious trends or shifts over time which indicates the presence of drift._
+* _Choose an appropriate span or window size for the LOESS algorithm. A large span can smooth out more noise but might oversimplify real trends. The span should be chosen based on the degree of smoothing desired and the noise level in the data._
+* _The degree setting determines the degree of the polynomial with the default being 2 (quadratic). 1 is linear._
+
+### 2.3.3 Probabilistic Quotient Normalization (PQN)
+PQN is another method to normalize using the QC samples. PQN was developed to correct for the differential dilution of samples. This method normalizes each sample based on a calculated "normalization/dilution factor" that is derived from the median of the quotients of each feature relative to a reference (QCs).
+
+**Requires columns labeled QC.**
+
+### 2.3.4 Sum and median normalization
+Sum normalization, or total sum scaling (TSS) involves scaling each sample based on the sum of all measured values in that sample. This method is more suitable for when the total concentration of all features is relevant and expected to be consistent across samples, such as in controlled experimental conditions.
+
+Median normalization adjusts the data based on the median value of the features within each sample. This is preferable when the data is skweed and there is a need to mitigate the influence of a few highly or low-abundance features.
+
+### 2.3.5 Sample amount normalization
+Variations in the volume of sample loaded or differences in overall concentration can skew results.
+
+### 2.3.6 Selection of normalization method
+The selection of the normalization method depends on the nature of the user's data and the analytical goals. One should be aware of the distribution of the data, if there are significant outliers (i.e., a method less sensitive to outliers might be preferred), the consistency of total amount (if this is relatively constant across samples), the variability in sample preparation (e.g., normalization methods that adjust for variations like total content per sample might be more suitable). 
+
+Sometimes, it is unclear which method is best just from theoretical considerations and in these cases, it is advised to apply multiple normalization methods and validate the results using known markers or control samples to see which method best recovers expected results.
 
 ### 2.4 Imputation
-Impute missing values with:
+Imputation is another way of removing missing values. It is commonly done with the mean or the median of the observed values, but one can also use classification algorithms to impute missing values by leveraging patterns and relationships within the data to predict missing entries.
 
-* KNN: impute missing values with KNN algorithm.
+The user can impute missing values with:
+
+* KNN: impute missing values with KNN algorithm. KNN provides a way to estimate missing values based on the similarity of instances within the dataset. It uses a localized approach, which can be more relevant especially when the data has complex structures or clusters. However, it is computationally expensive for large datasets and it can be sensitive to outliers, as these can skew the distance metrics.
 * Median: impute missing values with median value from class.
 * min/X: impute missing values with class minimum divided by X (user-defined).
 
-Imputation should be used only if strictly necessary and the app offers the option to only impute QC samples for methods requiring full coverage of these (e.g., drift correction). PolySTest and VSClust do not require full coverage.
+**Imputation should be used only if strictly necessary.**
+
+Drift correction requires full coverage of QC samples, so the app offers the option to only impute these.
+
+PolySTest and VSClust do not require full coverage. If your data contains a lot of missing values, we recommend using these tools for statistical testing without imputation.
 
 ### 2.5 Merge datasets
 The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
