@@ -84,7 +84,7 @@ Adducts in the app:
 
 ---
 
-# 2. Data Pre-processing
+## 2. Data Pre-processing
 
 ### 2.1 Blank filtration
 **Blank extraction sample**
