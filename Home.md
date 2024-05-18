@@ -19,12 +19,20 @@ MetaboLink is a web-based application created with shiny R and it is available a
 
 ## 1. Input
 
-### 1.1 Data file
+### 1.1 Data prerequisite
+All metabolomics data that have been peak-picked and optimally annotated can be loaded into MetaboLink.
+
+### 1.2 Data file
 Comma-separated values (CSV) file with samples in columns and features in rows. If samples are in rows, select file format "Samples in rows" and the dataset will be transposed in the app.
 
 > If you get an error "Invalid multibyte string at ..." after uploading, your file might have invalid characters. We recommend you only include English letters, underscore, and numbers for naming.
 
-### 1.2 Sequence file (metafile)
+| Analyte | Formula | Sample 1  | Sample 2  | Sample 3  | Blank01  | QC01  |
+| ----    | ----    | ----      | ----      | ----      | ----     | ----     |
+| A       |         | 30        | 35        | 33        | 5        | 10       |
+| B       |         | 25        | 30        | 25        | 10       | 10       |
+
+### 1.3 Sequence file (metafile)
 After uploading the datafile, your dashboard will update and open the sequence panel. Here you will be able to upload a CSV file which works as an ID for the main table.
 Comma-separated values (CSV) file with samples in rows and attributes in columns.
 
@@ -50,7 +58,7 @@ Comma-separated values (CSV) file with samples in rows and attributes in columns
 
 * **Amount:** total sample amount to be used in normalization
 
-> Important:
+#### IMPORTANT:
 * Your sequence file does not need to include all the columns above, but it should not have more.
 * When manually updating the metafile in the app, the user must press the 'Update' button to save the changed values.
 * From the sequence panel, the user can delete unwanted columns, edit group names, and export the meta file.
@@ -74,11 +82,20 @@ Adducts in the app:
 | [M-H-H2O]-   | -19.017276 | 1      | [M+HCOOH-H]- | 46.00548   | 1      |
 | [2M+H]+      | 1.007276   | 2      |
 
+---
 
 # 2. Data Pre-processing
 
 ### 2.1 Blank filtration
-Remove uninformative features based on the ratio of the QC samples mean expression versus the mean expression of the blank samples, removing the features which are not abundant in the QCs when compared to the blank samples, using a user-specified filtration ratio.
+**Blank extraction sample**
+
+A blank extraction sample is essentially a "no sample" control, i.e., the blank sample is subjected to the same conditions as the test samples and thus contains all the reagents and undergoes all the steps of the extraction procedure, but without the biological sample.  
+
+The blank sample helps identify contaminants that may be introduced during the sample preparation process. This includes contaminants from solvents, reagents, and labware. By comparing the blank to actual samples, one can discern which peaks in the mass spectra are due to contaminants rather than the sample itself. 
+
+**Blank filtration**
+
+Blank filtration removes uninformative features based on the ratio of the QC samples mean expression versus the mean expression of the blank samples, removing the features which are not abundant in the QCs when compared to the blank samples, using a user-specified filtration ratio.
 
 The following table contains dummy data to exemplify how the blank filtration function works:
 
@@ -91,15 +108,20 @@ The following table contains dummy data to exemplify how the blank filtration fu
 
 > However, analyte B would be removed since Mean(QC) = 26.7 and Mean(Blank) = 10. **Mean(Blank)x3 > Mean(QC)** (30 > 26.7)
 
-
+***
 ### 2.2 Missing value filtration
 Removing features with more than a user-defined percentage (X) of missing values.
+
+Filtering features based on their presence in a high percentage of QC samples ensures that only reliable and reproducible signals are considered. This practice reduces the likelihood of including false positives and maintains high data quality by focusing on features that are consistently detected across multiple QC injections. By implementing this filtering step, researchers can enhance the robustness of the data and the confidence in subsequent statistical and biological interpretations, leading to more accurate and meaningful insights in metabolomics studies.
+
+
+The following options for missing value filtration are available in the app:
 
 * in QC: remove features with more than X% of missing values in the quality control samples.
 * in group: remove features with more than X% of missing values in at least one of the groups (excluding QC).
 * entire data: remove features with more than X% of missing values in all samples (including QC).
 
-
+***
 ### 2.3 Imputation
 Imputation is another way of removing missing values. It is commonly done with the mean or the median of the observed values, but one can also use classification algorithms to impute missing values by leveraging patterns and relationships within the data to predict missing entries.
 
@@ -115,7 +137,7 @@ Drift correction requires full coverage of QC samples, so the app offers the opt
 
 PolySTest and VSClust do not require full coverage. If your data contains a lot of missing values, we recommend using these tools for statistical testing without imputation.
 
-
+***
 ### 2.4 Normalization
 Normalization is an important step that adjusts the data to reduce the effect of variables that are not of analytical interest. The user can normalize the data using:
 
@@ -127,7 +149,7 @@ Normalization is an important step that adjusts the data to reduce the effect of
 * Sample amount
 
 ### 2.4.1 Internal standards normalization
-Internal standards normalization is typically used for Lipidomics datasets.
+Internal standards normalization is typically used for Lipidomics datasets. This normalization technique enhances the data by correcting for variability in sample preparation, instrumental fluctuations and matrix effects.
 
 This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization. 
 
@@ -165,19 +187,23 @@ The selection of the normalization method depends on the nature of the user's da
 
 Sometimes, it is unclear which method is best just from theoretical considerations and in these cases, it is advised to apply multiple normalization methods and validate the results using known markers or control samples to see which method best recovers expected results.
 
-
+***
 ### 2.5 Merge datasets
-The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
+The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. This approach increases confidence in results by reducing false positives and redundancy.
+
+It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
 
 #### 2.5.1 Priorities
 The user can set priorities for the features by including "_high", "_medium", or "_low" in their names. It is possible to change these definitions and priorities by clicking in the 'Edit priorities' button in the 'Merge datasets' panel.
 
+---
 
 ## 3. Statistical Analysis
 The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
 
 The user has the option to run the test locally or by exporting the dataset to PolySTest. The local test uses the _limma_ package for all tests.
 
+---
 
 ## 4. Output
 
