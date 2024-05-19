@@ -212,19 +212,37 @@ The user can set priorities for the features by including "_high", "_medium", or
 
 ---
 
-## 3. Statistical Analysis
+## 3. Explore Data
+This panel exhibits some features to explore the data:
+
+- **Data table**: displays the full data table of the selected file.
+
+- **Sample distribution**: shows 2 histograms. The first shows the median across samples (hover the bars to see which sample each bar corresponds to and the specific median).
+
+- **PCA**: users can run PCA on log-transformed data. If the data is already log-transformed, the user needs to check the associated checkbox. Two panels are available so one can run the PCA on two datasets and compare them.
+
+- **Feature drift**: it is possible to create scatterplots to visualize signal drift on the QC samples as well as compare the CV values before and after any correction. The left box will show the column labeled “Name” and will allow the user to select which features they wish to plot. The plots created show the samples and QC samples using the order from the metafile highlighting the QC samples and with a LOESS regression showing a 0.95 confidence interval area.
+
+- **Feature viewer**: shows boxplots of the selected features with the possibility of changing either the axis or intensities with different log bases.
+
+- **Summary**: information on the currently selected data file including the number of missing values, the number of zero values, and the CV in the different classes.
+
+
+---
+
+## 4. Statistical Analysis
 The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
 
 The user has the option to run the test locally or by exporting the dataset to PolySTest. The local test uses the _limma_ package for all tests.
 
 ---
 
-## 4. Output
+## 5. Output
 
-### 4.1 Sequence panel
+### 5.1 Sequence panel
 Download the sequence (.csv file) on the bottom left.
 
-### 4.2 Export panel
+### 5.2 Export panel
 Download:
 - the data file (.csv file)
 - the data file for [MetaboAnalyst](https://www.metaboanalyst.ca/) (.csv file)
