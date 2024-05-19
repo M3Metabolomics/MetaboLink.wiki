@@ -148,7 +148,7 @@ Normalization is an important step that adjusts the data to reduce the effect of
 * Median: column median normalization.
 * Sample amount
 
-### 2.4.1 Internal standards normalization
+#### 2.4.1 Internal standards normalization
 Internal standards normalization is typically used for Lipidomics datasets. This normalization technique enhances the data by correcting for variability in sample preparation, instrumental fluctuations and matrix effects.
 
 This function requires a data file including a column of retention times labeled "RT" and a column of annotations labeled "Name". At least one feature should be an internal standard and include "(is)" within its annotation, e.g., "Glucose (is)". Features containing "(is)" within their annotations are displayed in the IS normalization panel, allowing for the user to select or deselect which features should be included in the normalization. 
@@ -157,7 +157,7 @@ If the app should prioritize normalizing to internal standards of the same lipid
 
 > Note that generally, one should not select all the IS for IS normalization, due to signal intensity. Check the dataset before proceeding.
 
-### 2.4.2 Drift correction
+#### 2.4.2 Drift correction
 Drift correction is a normalization approach that addresses the systematic variability or drift in datasets. By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
 
 **Important:**
@@ -169,20 +169,20 @@ Drift correction is a normalization approach that addresses the systematic varia
 * _Choose an appropriate span or window size for the LOESS algorithm. A large span can smooth out more noise but might oversimplify real trends. The span should be chosen based on the degree of smoothing desired and the noise level in the data._
 * _The degree setting determines the degree of the polynomial with the default being 2 (quadratic). 1 is linear._
 
-### 2.4.3 Probabilistic Quotient Normalization (PQN)
+#### 2.4.3 Probabilistic Quotient Normalization (PQN)
 PQN is another method to normalize using the QC samples. PQN was developed to correct for the differential dilution of samples. This method normalizes each sample based on a calculated "normalization/dilution factor" that is derived from the median of the quotients of each feature relative to a reference (QCs).
 
 **Requires columns labeled QC.**
 
-### 2.4.4 Sum and median normalization
+#### 2.4.4 Sum and median normalization
 Sum normalization, or total sum scaling (TSS) involves scaling each sample based on the sum of all measured values in that sample. This method is more suitable for when the total concentration of all features is relevant and expected to be consistent across samples, such as in controlled experimental conditions.
 
 Median normalization adjusts the data based on the median value of the features within each sample. This is preferable when the data is skweed and there is a need to mitigate the influence of a few highly or low-abundance features.
 
-### 2.4.5 Sample amount normalization
+#### 2.4.5 Sample amount normalization
 Variations in the volume of sample loaded or differences in overall concentration can skew results.
 
-### 2.4.6 Selection of normalization method
+#### 2.4.6 Selection of normalization method
 The selection of the normalization method depends on the nature of the user's data and the analytical goals. One should be aware of the distribution of the data, if there are significant outliers (i.e., a method less sensitive to outliers might be preferred), the consistency of total amount (if this is relatively constant across samples), the variability in sample preparation (e.g., normalization methods that adjust for variations like total content per sample might be more suitable). 
 
 Sometimes, it is unclear which method is best just from theoretical considerations and in these cases, it is advised to apply multiple normalization methods and validate the results using known markers or control samples to see which method best recovers expected results.
