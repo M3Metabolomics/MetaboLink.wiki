@@ -187,13 +187,27 @@ The selection of the normalization method depends on the nature of the user's da
 
 Sometimes, it is unclear which method is best just from theoretical considerations and in these cases, it is advised to apply multiple normalization methods and validate the results using known markers or control samples to see which method best recovers expected results.
 
+
 ***
-### 2.5 Merge datasets
+### 2.5 Log transformation and Scaling
+
+#### 2.5.1 Log transformation
+Log transformation is applied to metabolomics data to stabilize variance across the range of metabolite concentrations. It helps in handling the wide range of metabolite concentrations and reduces the impact of extreme values or outliers, making the data more suitable for statistical analysis.
+
+**When:** Typically used before data scaling and statistical analysis.
+
+#### 2.5.2 Scaling
+Scaling ensures all variables (analytes) contribute equally to the analysis and prevents variables with large ranges from dominating the analysis.
+
+**When:** After log-transformation, before statistical analysis.
+
+***
+### 2.6 Merge datasets
 The user can merge positive and negative ion modes to ensure the best coverage of detected metabolites. This approach increases confidence in results by reducing false positives and redundancy.
 
 It is required to upload two datasets with the same samples. One dataset needs include an adduct column labeled "adduct_pos" and the other dataset a column labeled "adduct_neg".
 
-#### 2.5.1 Priorities
+#### 2.6.1 Priorities
 The user can set priorities for the features by including "_high", "_medium", or "_low" in their names. It is possible to change these definitions and priorities by clicking in the 'Edit priorities' button in the 'Merge datasets' panel.
 
 ---
