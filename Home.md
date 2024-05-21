@@ -155,7 +155,6 @@ This function requires a data file including a column of retention times labeled
 
 If the app should prioritize normalizing to internal standards of the same lipid structures, the features must be annotated with lipid structure abbreviations at the start of the annotation and must be space-separated.
 
-> Note that generally, one should not select all the IS for IS normalization, due to signal intensity. Check the dataset before proceeding.
 
 #### 2.4.2 Drift correction
 Drift correction is a normalization approach that addresses the systematic variability or drift in datasets. By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
