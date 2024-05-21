@@ -27,10 +27,10 @@ Comma-separated values (CSV) file with samples in columns and features in rows. 
 
 > If you get an error "Invalid multibyte string at ..." after uploading, your file might have invalid characters. We recommend you only include English letters, underscore, and numbers for naming.
 
-| Analyte | Formula | Sample 1  | Sample 2  | Sample 3  | Blank01  | QC01  |
-| ----    | ----    | ----      | ----      | ----      | ----     | ----     |
-| A       |         | 30        | 35        | 33        | 5        | 10       |
-| B       |         | 25        | 30        | 25        | 10       | 10       |
+| Names       | m/z     | RT   | Adduct_pos | SMILES                      | Sample01 | Sample02 | Blank01 | QC01  |
+| :----       | :----   | :--- | :----      | :----                       | :----    | :----    | :----   | :---- |
+| Riboflavin  | 377.145 | 3.49 | [M+H]+     | AUNGANRZJHBGPY-SCRDCRAPSA-N | 1693752  | 1866529  | 1481    | 9799  |
+| Verbenone   | 151.112 | 4.55 | [M+H]+     | DCSCXTJOXBUFGB-UHFFFAOYSA-N | 514      | 431      | 516     | 455   |
 
 ### 1.3 Sequence file (metafile)
 After uploading the datafile, your dashboard will update and open the sequence panel. Here you will be able to upload a CSV file which works as an ID for the main table.
@@ -46,7 +46,11 @@ Comma-separated values (CSV) file with samples in rows and attributes in columns
 
 * **Sample:** should contain the names of the samples and must be consistent with the sample names in the data file
 
-* **Label:** the label is automatically identified by the app when uploading a data file, which means you do not need to include it in your meta file. The labels can be: Name, Mass, Retention time (RT), Blank, Sample, Quality control (QC), Adduct_pos, Adduct_neg, or -
+* **Label:** the label is automatically identified by the app when uploading a data file, which means you do not need to include it in your meta file. The labels can be: Name, Mass, Retention time (RT), Blank, Sample, Quality control (QC), Adduct_pos, Adduct_neg, or -. For the data table in section 1.2, the app would identify the following labels:
+
+| SAMPLE | Names | m.z  | RT  | Adduct_pos | SMILES | Sample01 | Sample02 | Blank01 | QC01 |
+| ----   | ---   | ---- | --- | --------   | ------ | -------  | ----     | ----    | ---  |
+| **LABEL** | **Name**  | **Mass** | **RT**  | **Adduct_pos** | **-**      | **Sample**   | **Sample**   | **Blank**   | **QC**   |
 
 * **Batch:** numeric column for different batches of samples
 
