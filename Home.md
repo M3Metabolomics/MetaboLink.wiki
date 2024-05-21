@@ -48,9 +48,9 @@ Comma-separated values (CSV) file with samples in rows and attributes in columns
 
 * **Label:** the label is automatically identified by the app when uploading a data file, which means you do not need to include it in your meta file. The labels can be: Name, Mass, Retention time (RT), Blank, Sample, Quality control (QC), Adduct_pos, Adduct_neg, or -. For the data table in section 1.2, the app would identify the following labels:
 
-| SAMPLE | Names | m.z  | RT  | Adduct_pos | SMILES | Sample01 | Sample02 | Blank01 | QC01 |
-| ----   | ---   | ---- | --- | --------   | ------ | -------  | ----     | ----    | ---  |
-| **LABEL** | **Name**  | **Mass** | **RT**  | **Adduct_pos** | **-**      | **Sample**   | **Sample**   | **Blank**   | **QC**   |
+| Names | m.z  | RT  | Adduct_pos | SMILES | Sample01 | Sample02 | Blank01 | QC01 |
+| ---   | ---- | --- | --------   | ------ | -------  | ----     | ----    | ---  |
+| **Name**  | **Mass** | **RT**  | **Adduct_pos** | **-**      | **Sample**   | **Sample**   | **Blank**   | **QC**   |
 
 * **Batch:** numeric column for different batches of samples
 
