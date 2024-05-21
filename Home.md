@@ -162,12 +162,12 @@ Drift correction is a normalization approach that addresses the systematic varia
 
 **Important:**
 
-* _The order of samples is important here. Blank samples are removed by default, so they should NOT have information in the 'order' column of the sequence file._
-* _The order has to start at 1._
-* _QC samples are run at regular intervals throughout the analytical sequence alongside the real samples. The distribution of QC samples should be that they can capture the temporal behavior of the instrument or the assay throughout the entire bath of analysis._
-* _Use the Feature drift panel to inspect for any obvious trends or shifts over time which indicates the presence of drift._
-* _Choose an appropriate span or window size for the LOESS algorithm. A large span can smooth out more noise but might oversimplify real trends. The span should be chosen based on the degree of smoothing desired and the noise level in the data._
-* _The degree setting determines the degree of the polynomial with the default being 2 (quadratic). 1 is linear._
+* The order of samples is important here. Blank samples are removed by default, so they should NOT have information in the 'order' column of the sequence file.
+* The order has to start at 1.
+* QC samples are run at regular intervals throughout the analytical sequence alongside the real samples. The distribution of QC samples should be that they can capture the temporal behavior of the instrument or the assay throughout the entire bath of analysis.
+* Use the Feature drift panel to inspect for any obvious trends or shifts over time which indicates the presence of drift.
+* Choose an appropriate span or window size for the LOESS algorithm. A large span can smooth out more noise but might oversimplify real trends. The span should be chosen based on the degree of smoothing desired and the noise level in the data.
+* The degree setting determines the degree of the polynomial with the default being 2 (quadratic). 1 is linear.
 
 #### 2.4.3 Probabilistic Quotient Normalization (PQN)
 PQN is another method to normalize using the QC samples. PQN was developed to correct for the differential dilution of samples. This method normalizes each sample based on a calculated "normalization/dilution factor" that is derived from the median of the quotients of each feature relative to a reference (QCs).
