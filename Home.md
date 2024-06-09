@@ -163,6 +163,24 @@ If the app should prioritize normalizing to internal standards of the same lipid
 #### 2.4.2 Drift correction
 Drift correction is a normalization approach that addresses the systematic variability or drift in datasets. By including QC samples from a pool of all the samples and correct each metabolite. To find the drift pattern the app uses locally estimated scatterplot smoothing (LOESS). Full coverage of QC samples is required.
 
+
+**QC-RFSC (Random Forest Signal Correction)**
+
+Random Forest is a machine learning method that constructs a multitude of decision trees during training and outputs the class that is the mode of the classes (classification) or mean prediction (regression) of the individual trees. The parameter ntree controls the number of trees in the forest. In the app, the user can set this from 100 to 1000 with a standard selection of 500 - this is a common starting point and it is a good balance between performance and computational efficiency. More trees generally lead to better model performance and more stable predictions but with diminishing returns.
+
+This method is suitable when you have complex non-linear relationships in the data that can be better captured by random forest. It's useful if you suspect that the signal variation is influenced by mulyiple factors that interact in a non-linear way.
+
+
+**QC-RLSC (Robust LOESS Signal Correction)**
+
+Non parametric regression method that combines multiple regression models in a k-nearest neighbour based approach. It includes an additional robustness step to minimize the influence of outliers.
+
+- **QCspan** - controls the span of local regression. Determines the fraction of data points used to fit each local regression.
+- **Degree** - controls the degree of polynomials used in the local fitting.
+
+This method is suitable when there is a smooth trend in the data that needs to be corrected, and one wants to account for local variations without making strong parametric assumptions. It's useful for data with outliers or non-linear trends that need smoothing.
+
+
 **Important:**
 
 * The order of samples is important here. Blank samples are removed by default, so they should NOT have information in the 'order' column of the sequence file.
@@ -237,6 +255,8 @@ This panel exhibits some features to explore the data:
 The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
 
 The user has the option to run the test locally or by exporting the dataset to PolySTest. The local test uses the _limma_ package for all tests.
+There are different options for comparing 2 groups with unpaired samples; 2 groups with paired samples; 2 groups with time with or without paired samples; and comparing to a reference group.
+
 
 ---
 
