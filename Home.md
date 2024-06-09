@@ -255,8 +255,13 @@ This panel exhibits some features to explore the data:
 The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
 
 The user has the option to run the test locally or by exporting the dataset to PolySTest. The local test uses the _limma_ package for all tests.
-There are different options for comparing 2 groups with unpaired samples; 2 groups with paired samples; 2 groups with time with or without paired samples; and comparing to a reference group.
+Locally, the following tests can be used:
 
+1. **2 groups (unpaired)** - requires group information in the sequence file. With this test you can compare two independent groups and see if there are any significant differences between them.
+2. **2 groups (paired)** - requires group and paired columns in sequence file. This test compares the means of two related groups (e.g., measurements taken from the same subjects before and after treatment.
+3. **2 groups with time (unpaired)** - requires information about group and time in the sequence file. This test compares the means of two independent groups across different time points to identify significant differences in their time-dependent responses.
+4. **2 groups with time (paired)** - requires group, time, and paired columns in the sequence file. This test compares the means of two related groups across different time points to identify significant differences in their time-dependent responses.
+5. **Compare to reference group** - requires group information. This test compares the means of multiple groups to a reference group to identify significant differences between each group and the reference.
 
 ---
 
