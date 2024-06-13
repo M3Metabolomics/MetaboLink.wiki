@@ -254,6 +254,8 @@ This panel exhibits some features to explore the data:
 ## 4. Statistical Analysis
 The app uses the sequence file to identify the different groups/conditions and time points and allows the user to select which they would like to compare.
 
+Remember to log-transform the data before running any statistical tests!
+
 The user has the option to run the test locally or by exporting the dataset to PolySTest. The local test uses the _limma_ package for all tests.
 Locally, the following tests can be used:
 
