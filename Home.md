@@ -210,7 +210,10 @@ Sum normalization, or total sum scaling (TSS) involves scaling each sample based
 Median normalization adjusts the data based on the median value of the features within each sample. This is preferable when the data is skweed and there is a need to mitigate the influence of a few highly or low-abundance features.
 
 #### 2.4.5 Sample amount normalization
-Variations in the volume of sample loaded or differences in overall concentration can skew results.
+Sample amount normalization is a method used to adjust the data based on the quantity of sample material used in the analysis. This technique is essential when there are variations in the initial amount of sample material, which can significantly impact the measured values. Common approaches are weight-based normalization, volume-based normalization, and cell count normalization.
+
+It is important as it ensures that the results are not biased by the initial quantity of sample material, thereby allowing for more accurate comparisons between samples.
+
 
 #### 2.4.6 Selection of normalization method
 The selection of the normalization method depends on the nature of the user's data and the analytical goals. One should be aware of the distribution of the data, if there are significant outliers (i.e., a method less sensitive to outliers might be preferred), the consistency of total amount (if this is relatively constant across samples), the variability in sample preparation (e.g., normalization methods that adjust for variations like total content per sample might be more suitable). 
