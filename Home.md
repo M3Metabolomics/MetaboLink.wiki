@@ -15,6 +15,15 @@ MetaboLink is a web-based application created with shiny R and it is available a
 **Untargeted Metabolomics Workflow**
 ![Untargeted metabolomics workflow](https://github.com/anitamnd/MetaboLink/blob/main/workflow.svg)
 
+
+---
+
+## Tutorial
+
+[YouTube - MetaboLink](youtube.com)
+
+Example dataset: 
+
 ---
 
 ## 1. Input
