@@ -20,9 +20,10 @@ MetaboLink is a web-based application created with shiny R and it is available a
 
 ## Tutorial
 
-[YouTube - MetaboLink](youtube.com)
+[YouTube - MetaboLink](https://youtu.be/ZM6j10S6Z8Q?si=ZXPyxfLcrh6NOhyX)
 
-Example dataset: 
+The example dataset used in the app was obtained during the study [Pulmonary maternal immune activation does not cross the placenta but leads to fetal metabolic adaptation](https://www.nature.com/articles/s41467-024-48492-x) and has been deposited in the Metabolomics Workbench database under study ID code [ST003125](https://doi-org.proxy1-bib.sdu.dk/10.21228/M8K43P). The dataset can be loaded to the app by pressing "Load example". 
+
 
 ---
 
