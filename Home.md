@@ -1,7 +1,7 @@
 # MetaboLink
 ---
 
-MetaboLink is a web-based application created with shiny R and it is available at http://computproteomics.bmb.sdu.dk/Metabolomics/.
+MetaboLink is a web-based application created with shiny R and it is available at http://computproteomics.bmb.sdu.dk/MetaboLink/.
 
 **What you can do with the app:**
 - Remove features based on intensity between blank and QC samples.
